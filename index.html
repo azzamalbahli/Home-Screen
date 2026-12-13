@@ -7,130 +7,163 @@
 <title>شاشة البيت</title>
 
 <style>
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+:root {
+  --gold: #d6bb88;
+  --cream: #eee2c8;
+  --panel: rgba(255,255,255,.075);
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--cream);
   font-family: Tahoma, Arial, sans-serif;
-  color: #fff;
-  background: linear-gradient(145deg, #17251e, #493b2b, #171b18);
-  background-size: 200% 200%;
-  animation: backgroundMove 18s ease infinite;
+  background: #202820;
 }
 
-@keyframes backgroundMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 50% 0%, #78604455, transparent 65%),
+    repeating-linear-gradient(45deg, transparent 0 55px, #d6bb8808 56px 58px),
+    linear-gradient(125deg,#17231d,#354335 55%,#171d19);
+  transition: background 1s;
 }
 
 .screen {
-  min-height: 100vh;
-  max-width: 650px;
-  margin: auto;
-  padding: 35px 24px;
+  width: 100%;
+  height: 100%;
+  padding: 3vh 4vw;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 2vh;
+}
+
+header {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 24px;
+  justify-content: space-between;
 }
 
-.header {
-  color: #d8c29a;
-  font-size: 17px;
-  letter-spacing: 3px;
-}
-
-.clock {
-  margin-top: 25px;
-  font-size: clamp(65px, 14vw, 110px);
-  font-weight: 300;
-  letter-spacing: 3px;
-  text-shadow: 0 4px 25px #0008;
-  direction: ltr;
+.brand {
+  font-size: clamp(19px,2.1vw,30px);
+  color: var(--gold);
+  letter-spacing: 2px;
 }
 
 .date {
-  color: #e4d6bd;
-  font-size: 18px;
-  margin-top: -15px;
+  font-size: clamp(13px,1.3vw,19px);
+  color: #d5c6aa;
 }
 
-.section {
-  width: 100%;
-  padding: 22px;
-  background: #ffffff12;
-  border: 1px solid #ffffff20;
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 0;
+}
+
+.clock {
+  font-size: clamp(75px,13vw,155px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: 4px;
+  direction: ltr;
+  color: #f1e6d1;
+  text-shadow: 0 8px 35px #0008;
+}
+
+.greeting {
+  margin-top: 12px;
+  font-size: clamp(15px,1.6vw,23px);
+  color: var(--gold);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #d6bb8830;
   border-radius: 20px;
+  padding: 15px 20px;
   backdrop-filter: blur(12px);
 }
 
-.section h2 {
-  font-size: 21px;
-  color: #e6cda2;
-  margin: 0 0 18px;
+.section-title {
+  font-size: clamp(15px,1.5vw,21px);
+  color: var(--gold);
+  margin-bottom: 13px;
+  text-align: center;
 }
 
 .prayers {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(5,1fr);
   gap: 12px;
 }
 
 .prayer {
-  background: #ffffff12;
-  padding: 16px 8px;
-  border-radius: 13px;
+  text-align: center;
+  padding: 9px 5px;
+  background: #ffffff0a;
+  border-radius: 12px;
 }
 
-.prayer span {
-  display: block;
+.prayer-name {
+  font-size: clamp(13px,1.4vw,19px);
   margin-bottom: 8px;
-  font-size: 17px;
 }
 
-.prayer strong {
-  color: #e6cda2;
-  font-size: 19px;
+.prayer-time {
+  font-size: clamp(16px,1.8vw,25px);
+  color: var(--gold);
 }
 
 .apps {
   display: flex;
+  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
 }
 
-.app {
-  padding: 13px 22px;
-  border-radius: 13px;
-  background: #ffffff18;
-  color: white;
-  border: 1px solid #ffffff25;
-  font-size: 16px;
-}
-
-.footer {
-  color: #d4c3a5;
-  font-size: 13px;
-  margin-top: auto;
-  padding-top: 15px;
-}
-
-button {
-  border: 1px solid #ffffff40;
-  background: #ffffff18;
-  color: white;
-  border-radius: 30px;
-  padding: 10px 20px;
-  font-size: 14px;
+.app-button {
+  min-width: 180px;
+  padding: 15px 24px;
+  border-radius: 14px;
+  color: var(--cream);
+  background: #ffffff12;
+  border: 1px solid #d6bb8850;
+  font-size: 17px;
+  font-family: inherit;
   cursor: pointer;
 }
 
+.app-button:focus,
+.app-button:focus-visible {
+  outline: 3px solid var(--gold);
+  background: #d6bb8830;
+  transform: scale(1.06);
+}
+
+.footer {
+  text-align: center;
+  color: #c6b695;
+  font-size: 12px;
+}
+
+@media (max-height: 600px) {
+  .screen { padding: 2vh 3vw; gap: 1vh; }
+  .clock { font-size: 90px; }
+  .panel { padding: 9px 15px; }
+  .section-title { margin-bottom: 6px; }
+}
 </style>
 </head>
 
@@ -138,48 +171,52 @@ button {
 
 <main class="screen">
 
-  <div class="header">شَاشَةُ البَيْت</div>
+<header>
+  <div class="brand">شَاشَةُ البَيْت</div>
+  <div class="date" id="date">التاريخ</div>
+</header>
 
-  <div id="clock" class="clock">12:00</div>
+<section class="hero">
+  <div class="clock" id="clock">12:00</div>
+  <div class="greeting">أهلًا بكم في منزلكم</div>
+</section>
 
-  <div id="date" class="date"></div>
-
-  <section class="section">
-    <h2>مواقيت الصلاة</h2>
-    <div class="prayers">
-      <div class="prayer">
-        <span>الفجر</span>
-        <strong>—</strong>
-      </div>
-      <div class="prayer">
-        <span>الظهر</span>
-        <strong>—</strong>
-      </div>
-      <div class="prayer">
-        <span>العصر</span>
-        <strong>—</strong>
-      </div>
-      <div class="prayer">
-        <span>المغرب</span>
-        <strong>—</strong>
-      </div>
-      <div class="prayer">
-        <span>العشاء</span>
-        <strong>—</strong>
-      </div>
+<section class="panel">
+  <div class="section-title">مواقيت الصلاة</div>
+  <div class="prayers">
+    <div class="prayer">
+      <div class="prayer-name">الفجر</div>
+      <div class="prayer-time">—</div>
     </div>
-  </section>
-
-  <section class="section">
-    <h2>تطبيقات البيت</h2>
-    <div class="apps">
-      <div class="app">التطبيقات الأخرى</div>
+    <div class="prayer">
+      <div class="prayer-name">الظهر</div>
+      <div class="prayer-time">—</div>
     </div>
-  </section>
+    <div class="prayer">
+      <div class="prayer-name">العصر</div>
+      <div class="prayer-time">—</div>
+    </div>
+    <div class="prayer">
+      <div class="prayer-name">المغرب</div>
+      <div class="prayer-time">—</div>
+    </div>
+    <div class="prayer">
+      <div class="prayer-name">العشاء</div>
+      <div class="prayer-time">—</div>
+    </div>
+  </div>
+</section>
 
-  <div class="footer">منزل يجمعنا • أهلًا بكم</div>
+<section class="panel">
+  <div class="section-title">تطبيقات البيت</div>
+  <div class="apps">
+    <button class="app-button" id="otherApps">
+      التطبيقات الأخرى
+    </button>
+  </div>
+</section>
 
-  <button onclick="changeBackground()">تغيير الخلفية</button>
+<div class="footer">منزل يجمعنا • أهلًا بكم دائمًا</div>
 
 </main>
 
@@ -206,11 +243,12 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
+// خلفيات متغيرة
 const backgrounds = [
-  "linear-gradient(145deg,#17251e,#493b2b,#171b18)",
-  "linear-gradient(145deg,#172338,#35465b,#171d2b)",
-  "linear-gradient(145deg,#34251c,#69503a,#211b16)",
-  "linear-gradient(145deg,#202a27,#40524a,#18201c)"
+  "linear-gradient(125deg,#17231d,#354335,#171d19)",
+  "linear-gradient(125deg,#292016,#665039,#201a14)",
+  "linear-gradient(125deg,#17232a,#354956,#172027)",
+  "linear-gradient(125deg,#29251b,#55503a,#1e2018)"
 ];
 
 let backgroundIndex = 0;
@@ -221,6 +259,38 @@ function changeBackground() {
 }
 
 setInterval(changeBackground, 30000);
+
+// التنقل بالأسهم
+document.addEventListener("keydown", function(event) {
+  const keys = [
+    "ArrowRight", "ArrowLeft",
+    "ArrowUp", "ArrowDown"
+  ];
+
+  if (!keys.includes(event.key)) return;
+
+  const buttons = [...document.querySelectorAll(
+    "button:not([disabled])"
+  )];
+
+  if (!buttons.length) return;
+
+  event.preventDefault();
+
+  const current = document.activeElement;
+  let index = buttons.indexOf(current);
+
+  if (index < 0) index = 0;
+
+  if (event.key === "ArrowRight" ||
+      event.key === "ArrowDown") {
+    index = (index + 1) % buttons.length;
+  } else {
+    index = (index - 1 + buttons.length) % buttons.length;
+  }
+
+  buttons[index].focus();
+});
 </script>
 
 </body>
