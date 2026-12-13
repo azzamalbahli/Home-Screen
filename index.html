@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شاشة البيت</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  color: #fff;
+  background: linear-gradient(145deg, #17251e, #493b2b, #171b18);
+  background-size: 200% 200%;
+  animation: backgroundMove 18s ease infinite;
+}
+
+@keyframes backgroundMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.screen {
+  min-height: 100vh;
+  max-width: 650px;
+  margin: auto;
+  padding: 35px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.header {
+  color: #d8c29a;
+  font-size: 17px;
+  letter-spacing: 3px;
+}
+
+.clock {
+  margin-top: 25px;
+  font-size: clamp(65px, 14vw, 110px);
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-shadow: 0 4px 25px #0008;
+  direction: ltr;
+}
+
+.date {
+  color: #e4d6bd;
+  font-size: 18px;
+  margin-top: -15px;
+}
+
+.section {
+  width: 100%;
+  padding: 22px;
+  background: #ffffff12;
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.section h2 {
+  font-size: 21px;
+  color: #e6cda2;
+  margin: 0 0 18px;
+}
+
+.prayers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.prayer {
+  background: #ffffff12;
+  padding: 16px 8px;
+  border-radius: 13px;
+}
+
+.prayer span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.prayer strong {
+  color: #e6cda2;
+  font-size: 19px;
+}
+
+.apps {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.app {
+  padding: 13px 22px;
+  border-radius: 13px;
+  background: #ffffff18;
+  color: white;
+  border: 1px solid #ffffff25;
+  font-size: 16px;
+}
+
+.footer {
+  color: #d4c3a5;
+  font-size: 13px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+button {
+  border: 1px solid #ffffff40;
+  background: #ffffff18;
+  color: white;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="screen">
+
+  <div class="header">شَاشَةُ البَيْت</div>
+
+  <div id="clock" class="clock">12:00</div>
+
+  <div id="date" class="date"></div>
+
+  <section class="section">
+    <h2>مواقيت الصلاة</h2>
+    <div class="prayers">
+      <div class="prayer">
+        <span>الفجر</span>
+        <strong>—</strong>
+      </div>
+      <div class="prayer">
+        <span>الظهر</span>
+        <strong>—</strong>
+      </div>
+      <div class="prayer">
+        <span>العصر</span>
+        <strong>—</strong>
+      </div>
+      <div class="prayer">
+        <span>المغرب</span>
+        <strong>—</strong>
+      </div>
+      <div class="prayer">
+        <span>العشاء</span>
+        <strong>—</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>تطبيقات البيت</h2>
+    <div class="apps">
+      <div class="app">التطبيقات الأخرى</div>
+    </div>
+  </section>
+
+  <div class="footer">منزل يجمعنا • أهلًا بكم</div>
+
+  <button onclick="changeBackground()">تغيير الخلفية</button>
+
+</main>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("ar-SA", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+const backgrounds = [
+  "linear-gradient(145deg,#17251e,#493b2b,#171b18)",
+  "linear-gradient(145deg,#172338,#35465b,#171d2b)",
+  "linear-gradient(145deg,#34251c,#69503a,#211b16)",
+  "linear-gradient(145deg,#202a27,#40524a,#18201c)"
+];
+
+let backgroundIndex = 0;
+
+function changeBackground() {
+  backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
+  document.body.style.background = backgrounds[backgroundIndex];
+}
+
+setInterval(changeBackground, 30000);
+</script>
+
+</body>
+</html>
