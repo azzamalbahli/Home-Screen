@@ -10,7 +10,7 @@
 :root{--gold:#f2c99b;--cream:#fff0dc}
 body{
  margin:0;color:var(--cream);font-family:Tahoma,Arial;
- background:linear-gradient(180deg,#071326,#17283a 48%,#30251f);
+ background:#071326 url("./C4C18BEC-F966-46D0-94AD-BE2E01A8226A.png") center center / cover no-repeat fixed;
  min-height:100vh;overflow:hidden
 }
 body:before{
@@ -87,11 +87,9 @@ header{display:flex;justify-content:space-between;align-items:center}
  <div class="brand">⌂ شاشة البيت</div>
  <div class="date" id="date">التاريخ</div>
 </header>
-
 <section class="hero">
  <div class="clock" id="clock">09:45 <small>PM</small></div>
 </section>
-
 <section class="prayer-panel">
  <div class="top-prayer">
   <div>
@@ -112,7 +110,6 @@ header{display:flex;justify-content:space-between;align-items:center}
   <div class="prayer"><div class="pname">الفجر</div><div class="ptime">—</div></div>
  </div>
 </section>
-
 <nav class="dock" aria-label="التطبيقات">
  <button class="other" id="other">▦<br>التطبيقات الأخرى</button>
  <button class="app youtube" data-app="youtube">▶</button>
@@ -121,7 +118,6 @@ header{display:flex;justify-content:space-between;align-items:center}
  <button class="app tiktok" data-app="tiktok">♪</button>
  <button class="app netflix" data-app="netflix">N</button>
 </nav>
-
 <div id="extra">
  <button data-app="shahid">شاهد</button>
  <button data-app="spotify">Spotify</button>
@@ -137,7 +133,6 @@ const names=["الفجر","الظهر","العصر","المغرب","العشاء
 const keys=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
 let prayerTimes=[];
 const $=id=>document.getElementById(id);
-
 function updateClock(){
  const n=new Date();
  $("clock").innerHTML=n.toLocaleTimeString("en-US",
@@ -190,10 +185,8 @@ function updatePrayer(){
 updateClock();setInterval(updateClock,1000);
 loadPrayers();setInterval(updatePrayer,1000);
 setInterval(loadPrayers,3600000);
-
 $("other").onclick=()=>{$("extra").style.display="block";$("extra").querySelector("button").focus()};
 $("close").onclick=()=>{$("extra").style.display="none";$("other").focus()};
-
 const apps={
  youtube:["com.google.android.youtube.tv","https://www.youtube.com/tv"],
  kick:["com.kick.mobile","https://kick.com"],
