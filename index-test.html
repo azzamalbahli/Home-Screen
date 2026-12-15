@@ -1,298 +1,228 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شاشة البيت</title>
-
 <style>
-* { box-sizing: border-box; }
-
-:root {
-  --gold: #d6bb88;
-  --cream: #eee2c8;
-  --panel: rgba(255,255,255,.075);
+*{box-sizing:border-box}
+:root{--gold:#f2c99b;--cream:#fff0dc}
+body{
+ margin:0;color:var(--cream);font-family:Tahoma,Arial;
+ background:linear-gradient(180deg,#071326,#17283a 48%,#30251f);
+ min-height:100vh;overflow:hidden
 }
-
-body {
-  margin: 0;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  color: var(--cream);
-  font-family: Tahoma, Arial, sans-serif;
-  background: #202820;
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(circle at 38% 15%,#fff8 0 1px,transparent 2px),
+ radial-gradient(circle at 75% 10%,#fff9 0 1px,transparent 2px),
+ radial-gradient(ellipse at 50% 100%,#9b6845 0,transparent 55%),
+ linear-gradient(145deg,#071326,#17283a 60%,#30251f)
 }
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 50% 0%, #78604455, transparent 65%),
-    repeating-linear-gradient(45deg, transparent 0 55px, #d6bb8808 56px 58px),
-    linear-gradient(125deg,#17231d,#354335 55%,#171d19);
-  transition: background 1s;
-}
-
-.screen {
-  width: 100%;
-  height: 100%;
-  padding: 3vh 4vw;
-  display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  gap: 2vh;
-}
-
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  font-size: clamp(19px,2.1vw,30px);
-  color: var(--gold);
-  letter-spacing: 2px;
-}
-
-.date {
-  font-size: clamp(13px,1.3vw,19px);
-  color: #d5c6aa;
-}
-
-.hero {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  min-height: 0;
-}
-
-.clock {
-  font-size: clamp(75px,13vw,155px);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: 4px;
-  direction: ltr;
-  color: #f1e6d1;
-  text-shadow: 0 8px 35px #0008;
-}
-
-.greeting {
-  margin-top: 12px;
-  font-size: clamp(15px,1.6vw,23px);
-  color: var(--gold);
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid #d6bb8830;
-  border-radius: 20px;
-  padding: 15px 20px;
-  backdrop-filter: blur(12px);
-}
-
-.section-title {
-  font-size: clamp(15px,1.5vw,21px);
-  color: var(--gold);
-  margin-bottom: 13px;
-  text-align: center;
-}
-
-.prayers {
-  display: grid;
-  grid-template-columns: repeat(5,1fr);
-  gap: 12px;
-}
-
-.prayer {
-  text-align: center;
-  padding: 9px 5px;
-  background: #ffffff0a;
-  border-radius: 12px;
-}
-
-.prayer-name {
-  font-size: clamp(13px,1.4vw,19px);
-  margin-bottom: 8px;
-}
-
-.prayer-time {
-  font-size: clamp(16px,1.8vw,25px);
-  color: var(--gold);
-}
-
-.apps {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
-
-.app-button {
-  min-width: 180px;
-  padding: 15px 24px;
-  border-radius: 14px;
-  color: var(--cream);
-  background: #ffffff12;
-  border: 1px solid #d6bb8850;
-  font-size: 17px;
-  font-family: inherit;
-  cursor: pointer;
-}
-
-.app-button:focus,
-.app-button:focus-visible {
-  outline: 3px solid var(--gold);
-  background: #d6bb8830;
-  transform: scale(1.06);
-}
-
-.footer {
-  text-align: center;
-  color: #c6b695;
-  font-size: 12px;
-}
-
-@media (max-height: 600px) {
-  .screen { padding: 2vh 3vw; gap: 1vh; }
-  .clock { font-size: 90px; }
-  .panel { padding: 9px 15px; }
-  .section-title { margin-bottom: 6px; }
+.screen{height:100vh;padding:3vh 4vw;display:grid;
+ grid-template-rows:auto 1fr auto auto;gap:2vh}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:clamp(20px,2vw,30px);color:var(--gold)}
+.date{padding:12px 18px;border:1px solid #ffffff55;
+ border-radius:16px;background:#ffffff18;text-align:center;
+ font-size:clamp(12px,1.3vw,18px);line-height:1.8}
+.hero{display:flex;justify-content:flex-end;align-items:flex-start}
+.clock{font-size:clamp(65px,10vw,130px);font-weight:bold;direction:ltr}
+.clock small{font-size:.28em;color:var(--gold)}
+.prayer-panel{position:absolute;top:27%;right:4%;width:53%;
+ background:#172334d9;border:1px solid #ffffff66;
+ border-radius:24px;padding:18px 22px;backdrop-filter:blur(12px)}
+.top-prayer{display:grid;grid-template-columns:1fr 1fr;
+ text-align:center;padding-bottom:18px;border-bottom:1px solid #ffffff44}
+.next-title{font-size:clamp(15px,1.5vw,22px)}
+.next-name{font-size:clamp(27px,3vw,43px);color:var(--gold);margin:8px}
+.next-time{font-size:clamp(20px,2vw,29px)}
+.count-title{color:var(--gold);font-size:clamp(14px,1.4vw,20px)}
+.count{font-size:clamp(30px,3.5vw,49px);direction:ltr;margin:12px}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);padding-top:15px}
+.prayer{text-align:center;border-left:1px solid #ffffff44}
+.prayer:last-child{border:0}
+.pname{font-size:clamp(12px,1.3vw,18px)}
+.ptime{font-size:clamp(14px,1.6vw,22px);margin-top:8px}
+.active{color:var(--gold);text-shadow:0 0 12px #f2c99b}
+.dock{position:absolute;bottom:10%;left:8%;right:8%;
+ display:flex;align-items:center;justify-content:space-around;
+ padding:14px;background:#241e1ddd;border:1px solid #d6bb8899;
+ border-radius:24px;gap:10px}
+.app{width:clamp(65px,8vw,100px);height:clamp(65px,8vw,100px);
+ border:1px solid #ffffff22;border-radius:18px;background:#080b12;
+ color:white;font-size:clamp(25px,3vw,40px);font-weight:bold;
+ cursor:pointer}
+.app:focus,.app:focus-visible,.other:focus{
+ outline:4px solid var(--gold);transform:scale(1.08);background:#55432e}
+.youtube{background:#fff;color:#e00}
+.kick{color:#36e65b}
+.ps{background:#1265c9}
+.tiktok{color:#fff}
+.netflix{color:#e50914}
+.other{padding:12px 18px;background:#ffffff12;color:var(--cream);
+ border:1px solid #d6bb8899;border-radius:14px;font:inherit;cursor:pointer}
+.message{position:absolute;bottom:2%;left:8%;right:8%;
+ text-align:center;padding:10px;border:1px solid #d6bb8877;
+ border-radius:20px;background:#241e1ddd}
+#extra{display:none;position:absolute;bottom:23%;left:8%;right:8%;
+ padding:15px;background:#172334f5;border:1px solid var(--gold);
+ border-radius:18px;text-align:center}
+#extra button{margin:6px;padding:12px;background:#ffffff18;
+ color:white;border:1px solid #d6bb88;border-radius:12px;font:inherit}
+@media(max-width:700px){
+ .screen{padding:15px}
+ .prayer-panel{top:30%;right:3%;width:94%}
+ .dock{left:3%;right:3%;bottom:9%;padding:8px}
+ .message{left:3%;right:3%;bottom:1%}
+ .app{width:52px;height:52px}
 }
 </style>
 </head>
-
 <body>
-
 <main class="screen">
-
 <header>
-  <div class="brand">شَاشَةُ البَيْت</div>
-  <div class="date" id="date">التاريخ</div>
+ <div class="brand">⌂ شاشة البيت</div>
+ <div class="date" id="date">التاريخ</div>
 </header>
 
 <section class="hero">
-  <div class="clock" id="clock">12:00</div>
-  <div class="greeting">أهلًا بكم في منزلكم</div>
+ <div class="clock" id="clock">09:45 <small>PM</small></div>
 </section>
 
-<section class="panel">
-  <div class="section-title">مواقيت الصلاة</div>
-  <div class="prayers">
-    <div class="prayer">
-      <div class="prayer-name">الفجر</div>
-      <div class="prayer-time">—</div>
-    </div>
-    <div class="prayer">
-      <div class="prayer-name">الظهر</div>
-      <div class="prayer-time">—</div>
-    </div>
-    <div class="prayer">
-      <div class="prayer-name">العصر</div>
-      <div class="prayer-time">—</div>
-    </div>
-    <div class="prayer">
-      <div class="prayer-name">المغرب</div>
-      <div class="prayer-time">—</div>
-    </div>
-    <div class="prayer">
-      <div class="prayer-name">العشاء</div>
-      <div class="prayer-time">—</div>
-    </div>
+<section class="prayer-panel">
+ <div class="top-prayer">
+  <div>
+   <div class="count-title" id="countTitle">باقي على الصلاة القادمة</div>
+   <div class="count" id="count">--:--:--</div>
   </div>
-</section>
-
-<section class="panel">
-  <div class="section-title">تطبيقات البيت</div>
-  <div class="apps">
-    <button class="app-button" id="otherApps">
-      التطبيقات الأخرى
-    </button>
+  <div>
+   <div class="next-title">الصلاة القادمة</div>
+   <div class="next-name" id="nextName">—</div>
+   <div class="next-time" id="nextTime">—</div>
   </div>
+ </div>
+ <div class="prayers" id="prayers">
+  <div class="prayer"><div class="pname">العشاء</div><div class="ptime">—</div></div>
+  <div class="prayer"><div class="pname">المغرب</div><div class="ptime">—</div></div>
+  <div class="prayer"><div class="pname">العصر</div><div class="ptime">—</div></div>
+  <div class="prayer"><div class="pname">الظهر</div><div class="ptime">—</div></div>
+  <div class="prayer"><div class="pname">الفجر</div><div class="ptime">—</div></div>
+ </div>
 </section>
 
-<div class="footer">منزل يجمعنا • أهلًا بكم دائمًا</div>
+<nav class="dock" aria-label="التطبيقات">
+ <button class="other" id="other">▦<br>التطبيقات الأخرى</button>
+ <button class="app youtube" data-app="youtube">▶</button>
+ <button class="app kick" data-app="kick">K</button>
+ <button class="app ps" data-app="playstation">PS</button>
+ <button class="app tiktok" data-app="tiktok">♪</button>
+ <button class="app netflix" data-app="netflix">N</button>
+</nav>
 
+<div id="extra">
+ <button data-app="shahid">شاهد</button>
+ <button data-app="spotify">Spotify</button>
+ <button data-app="prime">Prime Video</button>
+ <button data-app="eight">ثمانية</button>
+ <button id="close">إغلاق</button>
+</div>
+<div class="message" id="message" hidden></div>
 </main>
 
 <script>
-function updateClock() {
-  const now = new Date();
+const names=["الفجر","الظهر","العصر","المغرب","العشاء"];
+const keys=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+let prayerTimes=[];
+const $=id=>document.getElementById(id);
 
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: true
-    });
-
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("ar-SA", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
+function updateClock(){
+ const n=new Date();
+ $("clock").innerHTML=n.toLocaleTimeString("en-US",
+ {hour:"numeric",minute:"2-digit",hour12:true}).replace(" "," <small>")+"</small>";
+ const hijri=n.toLocaleDateString("ar-SA-u-ca-islamic",
+ {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ const greg=n.toLocaleDateString("ar-SA",
+ {day:"numeric",month:"long",year:"numeric"});
+ $("date").innerHTML=hijri+"<br>"+greg;
 }
-
-updateClock();
-setInterval(updateClock, 1000);
-
-// خلفيات متغيرة
-const backgrounds = [
-  "linear-gradient(125deg,#17231d,#354335,#171d19)",
-  "linear-gradient(125deg,#292016,#665039,#201a14)",
-  "linear-gradient(125deg,#17232a,#354956,#172027)",
-  "linear-gradient(125deg,#29251b,#55503a,#1e2018)"
-];
-
-let backgroundIndex = 0;
-
-function changeBackground() {
-  backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
-  document.body.style.background = backgrounds[backgroundIndex];
+function minutes(t){const [h,m]=t.split(":").map(Number);return h*60+m}
+function showTime(t){
+ let [h,m]=t.split(":").map(Number);
+ const suffix=h<12?"ص":"م";
+ h=h%12||12;
+ return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+" "+suffix;
 }
+async function loadPrayers(){
+ try{
+  const url="https://api.aladhan.com/v1/timingsByCity?city=Ar%20Rass&country=Saudi%20Arabia&method=4";
+  const r=await fetch(url);
+  const j=await r.json();
+  if(j.code!==200)throw Error();
+  prayerTimes=keys.map(k=>j.data.timings[k].slice(0,5));
+  $("prayers").innerHTML=names.map((name,i)=>
+   `<div class="prayer" id="p${i}"><div class="pname">${name}</div><div class="ptime">${showTime(prayerTimes[i])}</div></div>`
+  ).reverse().join("");
+  updatePrayer();
+ }catch(e){
+  $("nextName").textContent="تعذر تحميل المواقيت";
+  $("countTitle").textContent="تحقق من اتصال الإنترنت";
+ }
+}
+function updatePrayer(){
+ if(!prayerTimes.length)return;
+ const now=new Date(), current=now.getHours()*60+now.getMinutes();
+ let idx=prayerTimes.findIndex(t=>minutes(t)>current);
+ let target=new Date(now);
+ if(idx<0){idx=0;target.setDate(target.getDate()+1)}
+ target.setHours(...prayerTimes[idx].split(":").map(Number),0,0);
+ $("nextName").textContent=names[idx];
+ $("nextTime").textContent=showTime(prayerTimes[idx]);
+ const diff=Math.max(0,Math.floor((target-now)/1000));
+ $("count").textContent=[Math.floor(diff/3600),Math.floor(diff%3600/60),diff%60]
+ .map(v=>String(v).padStart(2,"0")).join(":");
+ document.querySelectorAll(".prayer").forEach((el,i)=>{
+  el.classList.toggle("active",i===4-idx);
+ });
+}
+updateClock();setInterval(updateClock,1000);
+loadPrayers();setInterval(updatePrayer,1000);
+setInterval(loadPrayers,3600000);
 
-setInterval(changeBackground, 30000);
+$("other").onclick=()=>{$("extra").style.display="block";$("extra").querySelector("button").focus()};
+$("close").onclick=()=>{$("extra").style.display="none";$("other").focus()};
 
-// التنقل بالأسهم
-document.addEventListener("keydown", function(event) {
-  const keys = [
-    "ArrowRight", "ArrowLeft",
-    "ArrowUp", "ArrowDown"
-  ];
-
-  if (!keys.includes(event.key)) return;
-
-  const buttons = [...document.querySelectorAll(
-    "button:not([disabled])"
-  )];
-
-  if (!buttons.length) return;
-
-  event.preventDefault();
-
-  const current = document.activeElement;
-  let index = buttons.indexOf(current);
-
-  if (index < 0) index = 0;
-
-  if (event.key === "ArrowRight" ||
-      event.key === "ArrowDown") {
-    index = (index + 1) % buttons.length;
-  } else {
-    index = (index - 1 + buttons.length) % buttons.length;
-  }
-
-  buttons[index].focus();
+const apps={
+ youtube:["com.google.android.youtube.tv","https://www.youtube.com/tv"],
+ kick:["com.kick.mobile","https://kick.com"],
+ playstation:["com.scee.psxandroid","https://www.playstation.com"],
+ tiktok:["com.zhiliaoapp.musically","https://www.tiktok.com"],
+ netflix:["com.netflix.ninja","https://www.netflix.com"],
+ shahid:["com.mbc.shahid","https://shahid.mbc.net"],
+ spotify:["com.spotify.tv.android","https://open.spotify.com"],
+ prime:["com.amazon.amazonvideo.livingroom","https://www.primevideo.com"],
+ eight:["com.thmanyah","https://thmanyah.com"]
+};
+document.querySelectorAll("[data-app]").forEach(btn=>{
+ btn.onclick=()=>{
+  const [pkg,url]=apps[btn.dataset.app];
+  location.href="intent://"+url.replace(/^https?:\/\//,"")+
+   "#Intent;scheme=https;package="+pkg+";S.browser_fallback_url="+
+   encodeURIComponent(url)+";end";
+ };
+});
+document.addEventListener("keydown",e=>{
+ if(!["ArrowRight","ArrowLeft","ArrowUp","ArrowDown"].includes(e.key))return;
+ const visible=[...document.querySelectorAll("button")]
+ .filter(b=>b.offsetParent!==null);
+ if(!visible.length)return;
+ e.preventDefault();
+ let i=visible.indexOf(document.activeElement);
+ i=i<0?0:(i+1)%visible.length;
+ visible[i].focus();
 });
 </script>
-
 </body>
 </html>
