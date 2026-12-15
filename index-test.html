@@ -8,34 +8,72 @@
 <style>
 *{box-sizing:border-box}
 :root{--gold:#f2c99b;--cream:#fff0dc}
+
 body{
- margin:0;color:var(--cream);font-family:Tahoma,Arial;
+ margin:0;
+ color:var(--cream);
+ font-family:Tahoma,Arial;
  background:#071326 url("./C4C18BEC-F966-46D0-94AD-BE2E01A8226A.png") center center / cover no-repeat fixed;
- min-height:100vh;overflow:hidden
+ min-height:100vh;
+ overflow:hidden;
 }
+
 body:before{
- content:"";position:fixed;inset:0;z-index:-1;
- background:
- radial-gradient(circle at 38% 15%,#fff8 0 1px,transparent 2px),
- radial-gradient(circle at 75% 10%,#fff9 0 1px,transparent 2px),
- radial-gradient(ellipse at 50% 100%,#9b6845 0,transparent 55%),
- linear-gradient(145deg,#071326,#17283a 60%,#30251f)
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background:linear-gradient(
+  90deg,
+  rgba(3,10,20,.20),
+  rgba(3,10,20,.48)
+ );
 }
-.screen{height:100vh;padding:3vh 4vw;display:grid;
- grid-template-rows:auto 1fr auto auto;gap:2vh}
+
+.screen{
+ position:relative;
+ z-index:1;
+ height:100vh;
+ padding:3vh 4vw;
+ display:grid;
+ grid-template-rows:auto 1fr auto auto;
+ gap:2vh;
+}
+
 header{display:flex;justify-content:space-between;align-items:center}
 .brand{font-size:clamp(20px,2vw,30px);color:var(--gold)}
-.date{padding:12px 18px;border:1px solid #ffffff55;
- border-radius:16px;background:#ffffff18;text-align:center;
- font-size:clamp(12px,1.3vw,18px);line-height:1.8}
+.date{
+ padding:12px 18px;
+ border:1px solid #ffffff55;
+ border-radius:16px;
+ background:#ffffff18;
+ text-align:center;
+ font-size:clamp(12px,1.3vw,18px);
+ line-height:1.8
+}
 .hero{display:flex;justify-content:flex-end;align-items:flex-start}
 .clock{font-size:clamp(65px,10vw,130px);font-weight:bold;direction:ltr}
 .clock small{font-size:.28em;color:var(--gold)}
-.prayer-panel{position:absolute;top:27%;right:4%;width:53%;
- background:#172334d9;border:1px solid #ffffff66;
- border-radius:24px;padding:18px 22px;backdrop-filter:blur(12px)}
-.top-prayer{display:grid;grid-template-columns:1fr 1fr;
- text-align:center;padding-bottom:18px;border-bottom:1px solid #ffffff44}
+
+.prayer-panel{
+ position:absolute;
+ top:27%;
+ right:4%;
+ width:53%;
+ background:#172334d9;
+ border:1px solid #ffffff66;
+ border-radius:24px;
+ padding:18px 22px;
+ backdrop-filter:blur(12px)
+}
+.top-prayer{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ text-align:center;
+ padding-bottom:18px;
+ border-bottom:1px solid #ffffff44
+}
 .next-title{font-size:clamp(15px,1.5vw,22px)}
 .next-name{font-size:clamp(27px,3vw,43px);color:var(--gold);margin:8px}
 .next-time{font-size:clamp(20px,2vw,29px)}
@@ -47,31 +85,84 @@ header{display:flex;justify-content:space-between;align-items:center}
 .pname{font-size:clamp(12px,1.3vw,18px)}
 .ptime{font-size:clamp(14px,1.6vw,22px);margin-top:8px}
 .active{color:var(--gold);text-shadow:0 0 12px #f2c99b}
-.dock{position:absolute;bottom:10%;left:8%;right:8%;
- display:flex;align-items:center;justify-content:space-around;
- padding:14px;background:#241e1ddd;border:1px solid #d6bb8899;
- border-radius:24px;gap:10px}
-.app{width:clamp(65px,8vw,100px);height:clamp(65px,8vw,100px);
- border:1px solid #ffffff22;border-radius:18px;background:#080b12;
- color:white;font-size:clamp(25px,3vw,40px);font-weight:bold;
- cursor:pointer}
+
+.dock{
+ position:absolute;
+ bottom:10%;
+ left:8%;
+ right:8%;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ padding:14px;
+ background:#241e1ddd;
+ border:1px solid #d6bb8899;
+ border-radius:24px;
+ gap:10px
+}
+.app{
+ width:clamp(65px,8vw,100px);
+ height:clamp(65px,8vw,100px);
+ border:1px solid #ffffff22;
+ border-radius:18px;
+ background:#080b12;
+ color:white;
+ font-size:clamp(25px,3vw,40px);
+ font-weight:bold;
+ cursor:pointer
+}
 .app:focus,.app:focus-visible,.other:focus{
- outline:4px solid var(--gold);transform:scale(1.08);background:#55432e}
+ outline:4px solid var(--gold);
+ transform:scale(1.08);
+ background:#55432e
+}
 .youtube{background:#fff;color:#e00}
 .kick{color:#36e65b}
 .ps{background:#1265c9}
 .tiktok{color:#fff}
 .netflix{color:#e50914}
-.other{padding:12px 18px;background:#ffffff12;color:var(--cream);
- border:1px solid #d6bb8899;border-radius:14px;font:inherit;cursor:pointer}
-.message{position:absolute;bottom:2%;left:8%;right:8%;
- text-align:center;padding:10px;border:1px solid #d6bb8877;
- border-radius:20px;background:#241e1ddd}
-#extra{display:none;position:absolute;bottom:23%;left:8%;right:8%;
- padding:15px;background:#172334f5;border:1px solid var(--gold);
- border-radius:18px;text-align:center}
-#extra button{margin:6px;padding:12px;background:#ffffff18;
- color:white;border:1px solid #d6bb88;border-radius:12px;font:inherit}
+.other{
+ padding:12px 18px;
+ background:#ffffff12;
+ color:var(--cream);
+ border:1px solid #d6bb8899;
+ border-radius:14px;
+ font:inherit;
+ cursor:pointer
+}
+.message{
+ position:absolute;
+ bottom:2%;
+ left:8%;
+ right:8%;
+ text-align:center;
+ padding:10px;
+ border:1px solid #d6bb8877;
+ border-radius:20px;
+ background:#241e1ddd
+}
+#extra{
+ display:none;
+ position:absolute;
+ bottom:23%;
+ left:8%;
+ right:8%;
+ padding:15px;
+ background:#172334f5;
+ border:1px solid var(--gold);
+ border-radius:18px;
+ text-align:center
+}
+#extra button{
+ margin:6px;
+ padding:12px;
+ background:#ffffff18;
+ color:white;
+ border:1px solid #d6bb88;
+ border-radius:12px;
+ font:inherit
+}
+
 @media(max-width:700px){
  .screen{padding:15px}
  .prayer-panel{top:30%;right:3%;width:94%}
@@ -87,9 +178,11 @@ header{display:flex;justify-content:space-between;align-items:center}
  <div class="brand">⌂ شاشة البيت</div>
  <div class="date" id="date">التاريخ</div>
 </header>
+
 <section class="hero">
  <div class="clock" id="clock">09:45 <small>PM</small></div>
 </section>
+
 <section class="prayer-panel">
  <div class="top-prayer">
   <div>
@@ -110,6 +203,7 @@ header{display:flex;justify-content:space-between;align-items:center}
   <div class="prayer"><div class="pname">الفجر</div><div class="ptime">—</div></div>
  </div>
 </section>
+
 <nav class="dock" aria-label="التطبيقات">
  <button class="other" id="other">▦<br>التطبيقات الأخرى</button>
  <button class="app youtube" data-app="youtube">▶</button>
@@ -118,6 +212,7 @@ header{display:flex;justify-content:space-between;align-items:center}
  <button class="app tiktok" data-app="tiktok">♪</button>
  <button class="app netflix" data-app="netflix">N</button>
 </nav>
+
 <div id="extra">
  <button data-app="shahid">شاهد</button>
  <button data-app="spotify">Spotify</button>
@@ -125,6 +220,7 @@ header{display:flex;justify-content:space-between;align-items:center}
  <button data-app="eight">ثمانية</button>
  <button id="close">إغلاق</button>
 </div>
+
 <div class="message" id="message" hidden></div>
 </main>
 
@@ -133,6 +229,7 @@ const names=["الفجر","الظهر","العصر","المغرب","العشاء
 const keys=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
 let prayerTimes=[];
 const $=id=>document.getElementById(id);
+
 function updateClock(){
  const n=new Date();
  $("clock").innerHTML=n.toLocaleTimeString("en-US",
@@ -143,13 +240,19 @@ function updateClock(){
  {day:"numeric",month:"long",year:"numeric"});
  $("date").innerHTML=hijri+"<br>"+greg;
 }
-function minutes(t){const [h,m]=t.split(":").map(Number);return h*60+m}
+
+function minutes(t){
+ const [h,m]=t.split(":").map(Number);
+ return h*60+m
+}
+
 function showTime(t){
  let [h,m]=t.split(":").map(Number);
  const suffix=h<12?"ص":"م";
  h=h%12||12;
  return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+" "+suffix;
 }
+
 async function loadPrayers(){
  try{
   const url="https://api.aladhan.com/v1/timingsByCity?city=Ar%20Rass&country=Saudi%20Arabia&method=4";
@@ -166,6 +269,7 @@ async function loadPrayers(){
   $("countTitle").textContent="تحقق من اتصال الإنترنت";
  }
 }
+
 function updatePrayer(){
  if(!prayerTimes.length)return;
  const now=new Date(), current=now.getHours()*60+now.getMinutes();
@@ -182,11 +286,22 @@ function updatePrayer(){
   el.classList.toggle("active",i===4-idx);
  });
 }
-updateClock();setInterval(updateClock,1000);
-loadPrayers();setInterval(updatePrayer,1000);
+
+updateClock();
+setInterval(updateClock,1000);
+loadPrayers();
+setInterval(updatePrayer,1000);
 setInterval(loadPrayers,3600000);
-$("other").onclick=()=>{$("extra").style.display="block";$("extra").querySelector("button").focus()};
-$("close").onclick=()=>{$("extra").style.display="none";$("other").focus()};
+
+$("other").onclick=()=>{
+ $("extra").style.display="block";
+ $("extra").querySelector("button").focus()
+};
+$("close").onclick=()=>{
+ $("extra").style.display="none";
+ $("other").focus()
+};
+
 const apps={
  youtube:["com.google.android.youtube.tv","https://www.youtube.com/tv"],
  kick:["com.kick.mobile","https://kick.com"],
@@ -198,6 +313,7 @@ const apps={
  prime:["com.amazon.amazonvideo.livingroom","https://www.primevideo.com"],
  eight:["com.thmanyah","https://thmanyah.com"]
 };
+
 document.querySelectorAll("[data-app]").forEach(btn=>{
  btn.onclick=()=>{
   const [pkg,url]=apps[btn.dataset.app];
@@ -206,6 +322,7 @@ document.querySelectorAll("[data-app]").forEach(btn=>{
    encodeURIComponent(url)+";end";
  };
 });
+
 document.addEventListener("keydown",e=>{
  if(!["ArrowRight","ArrowLeft","ArrowUp","ArrowDown"].includes(e.key))return;
  const visible=[...document.querySelectorAll("button")]
