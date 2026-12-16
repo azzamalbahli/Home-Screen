@@ -8,11 +8,7 @@
 
 <style>
 *{box-sizing:border-box}
-
-:root{
- --gold:#f4ca83;
- --cream:#fff1dc;
-}
+:root{--gold:#f4ca83;--cream:#fff1dc}
 
 html,body{
  margin:0;width:100%;height:100%;overflow:hidden;
@@ -21,15 +17,13 @@ html,body{
 }
 
 .screen{
- position:relative;width:100vw;height:100vh;
- overflow:hidden;
+ position:relative;width:100vw;height:100vh;overflow:hidden;
  background:url("./C4C18BEC-F966-46D0-94AD-BE2E01A8226A.png") center/100% 100% no-repeat;
 }
 
 /* التاريخ */
 .live-date{
- position:absolute;
- left:66.3%;top:4.3%;
+ position:absolute;left:66.3%;top:4.3%;
  width:31.2%;height:7.5%;
  display:flex;align-items:center;justify-content:center;
  text-align:center;padding:3px;
@@ -39,112 +33,92 @@ html,body{
  line-height:1.5;z-index:4;
 }
 
-/* الساعة - تم رفعها */
+/* الساعة: تكبير بسيط */
 .live-clock{
- position:absolute;
- left:72.5%;top:13.5%;
+ position:absolute;left:72.5%;top:13.5%;
  width:25%;height:12%;
  display:flex;justify-content:center;align-items:center;
  direction:ltr;gap:12px;
  background:#07192d;color:var(--gold);
- font-size:clamp(30px,5.4vw,76px);
+ font-size:clamp(32px,5.8vw,82px);
  font-weight:bold;z-index:4;white-space:nowrap;
 }
+.live-clock small{font-size:.30em;color:#ffe4b7}
 
-.live-clock small{
- font-size:.30em;color:#ffe4b7;
-}
-
-/* لوحة الصلاة - تم رفعها */
+/* لوحة الصلاة */
 .live-prayers{
- position:absolute;
- left:48.1%;top:29.2%;
+ position:absolute;left:48.1%;top:29.2%;
  width:49.7%;height:41.1%;
- z-index:3;
- display:grid;grid-template-rows:62% 38%;
+ z-index:3;display:grid;
+ grid-template-rows:62% 38%;
  isolation:isolate;pointer-events:none;
 }
 
+/* ترك هامش صغير ليظهر الإطار */
 .live-prayers::before{
- content:"";
- position:absolute;inset:2px;
- border-radius:18px;
+ content:"";position:absolute;inset:8px;
+ border-radius:15px;
  background:linear-gradient(110deg,#292321 0%,#332923 48%,#292321 100%);
  z-index:-1;
 }
 
 .prayer-top{
- display:grid;
- grid-template-columns:1fr 1fr;
+ display:grid;grid-template-columns:1fr 1fr;
  direction:ltr;text-align:center;align-items:center;
  border-bottom:1px solid #c49c5e;
+ margin:0 8px;
 }
-
 .prayer-top>div{direction:rtl}
 
 .next-title,.count-title{
- color:#f3d6a9;
- font-size:clamp(10px,1.1vw,17px);
+ color:#f3d6a9;font-size:clamp(9px,1vw,15px);
 }
-
 .next-name{
- color:var(--gold);
- font-size:clamp(20px,2.7vw,37px);
- font-weight:bold;margin:5px;
+ color:var(--gold);font-size:clamp(18px,2.45vw,33px);
+ font-weight:bold;margin:4px;
 }
-
 .next-time{
- font-size:clamp(17px,2.1vw,28px);
- font-weight:bold;
+ font-size:clamp(15px,1.85vw,24px);font-weight:bold;
 }
-
 .count{
  direction:ltr;color:var(--gold);
- font-size:clamp(20px,2.8vw,39px);
- font-weight:bold;margin:7px 0;
+ font-size:clamp(18px,2.55vw,35px);
+ font-weight:bold;margin:5px 0;
 }
-
 .count-labels{
- display:flex;justify-content:center;gap:17px;
- color:#e9d8c1;font-size:clamp(8px,.8vw,12px);
+ display:flex;justify-content:center;gap:15px;
+ color:#e9d8c1;font-size:clamp(7px,.72vw,10px);
 }
 
+/* مواقيت الصلاة: أصغر قليلًا */
 .prayer-list{
  display:flex;direction:ltr;
  justify-content:space-around;align-items:center;
- text-align:center;
+ text-align:center;padding:0 9px 5px;
 }
-
 .prayer-item{
  flex:1;border-right:1px solid #c49c5e66;
 }
-
 .prayer-item:first-child{border:0}
-
 .prayer-name{
- font-size:clamp(10px,1vw,15px);
- margin-bottom:6px;
+ font-size:clamp(9px,.9vw,13px);margin-bottom:5px;
 }
-
 .prayer-time{
- font-size:clamp(12px,1.5vw,21px);
+ font-size:clamp(11px,1.3vw,18px);
  font-weight:bold;
 }
-
 .prayer-item.active{color:var(--gold)}
 
 /* التطبيقات */
 .app-hit{
  position:absolute;top:69.5%;height:17%;
- border:0;background:transparent;
- cursor:pointer;z-index:5;border-radius:16px;
+ border:0;background:transparent;cursor:pointer;
+ z-index:5;border-radius:16px;
 }
-
 .app-hit:focus-visible{
  outline:4px solid var(--gold);
  outline-offset:2px;background:#ffffff12;
 }
-
 .other-hit{left:3.2%;width:12.2%}
 .youtube-hit{left:16.7%;width:11.4%}
 .kick-hit{left:29.5%;width:11.5%}
@@ -152,23 +126,19 @@ html,body{
 .tiktok-hit{left:55.1%;width:11.5%}
 .netflix-hit{left:67.9%;width:11.5%}
 
-/* قائمة التطبيقات الأخرى */
+/* التطبيقات الأخرى */
 .extra-menu{
  display:none;position:absolute;z-index:6;
  left:15%;right:15%;top:35%;padding:20px;
  border:1px solid var(--gold);border-radius:18px;
  background:rgba(12,27,44,.98);text-align:center;
 }
-
 .extra-menu h3{color:var(--gold);margin-top:0}
-
 .extra-menu button{
  padding:12px 20px;margin:5px;
  border:1px solid #d5ad6d;border-radius:12px;
- background:#263b50;color:white;font:inherit;
- cursor:pointer;
+ background:#263b50;color:white;font:inherit;cursor:pointer;
 }
-
 .extra-menu button:focus-visible{outline:3px solid var(--gold)}
 .close-menu{background:#563d2c!important}
 </style>
@@ -224,21 +194,17 @@ const $=id=>document.getElementById(id);
 
 function updateClock(){
  const now=new Date();
-
  const time=now.toLocaleTimeString("en-US",{
   hour:"numeric",minute:"2-digit",hour12:true
  }).split(" ");
-
  $("clock").innerHTML=time[0]+" <small>"+time[1]+"</small>";
 
  const hijri=now.toLocaleDateString("ar-SA-u-ca-islamic",{
   weekday:"long",day:"numeric",month:"long",year:"numeric"
  });
-
  const greg=now.toLocaleDateString("ar-SA",{
   day:"numeric",month:"long",year:"numeric"
  });
-
  $("date").textContent=hijri+" | "+greg;
 }
 
@@ -260,10 +226,8 @@ async function loadPrayers(){
   const url="https://api.aladhan.com/v1/timingsByCity?city=Ar%20Rass&country=Saudi%20Arabia&method=4";
   const response=await fetch(url);
   const data=await response.json();
-
   if(data.code!==200)throw Error("Prayer API");
-
-  prayerTimes=keys.map(key=>data.data.timings[key].slice(0,5));
+  prayerTimes=keys.map(k=>data.data.timings[k].slice(0,5));
   renderPrayers();
   updatePrayer();
  }catch(error){
@@ -274,7 +238,6 @@ async function loadPrayers(){
 
 function renderPrayers(){
  const order=[4,3,2,1,0];
-
  $("prayerList").innerHTML=order.map(i=>`
   <div class="prayer-item" id="prayer-${i}">
    <div class="prayer-name">${names[i]}</div>
@@ -285,36 +248,28 @@ function renderPrayers(){
 
 function updatePrayer(){
  if(!prayerTimes.length)return;
-
  const now=new Date();
  const current=now.getHours()*60+now.getMinutes();
-
- let index=prayerTimes.findIndex(time=>minutes(time)>current);
+ let index=prayerTimes.findIndex(t=>minutes(t)>current);
  let target=new Date(now);
 
- if(index<0){
-  index=0;
-  target.setDate(target.getDate()+1);
- }
-
+ if(index<0){index=0;target.setDate(target.getDate()+1)}
  const [h,m]=prayerTimes[index].split(":").map(Number);
  target.setHours(h,m,0,0);
 
  $("nextName").textContent=names[index];
  $("nextTime").textContent=showTime(prayerTimes[index]);
 
- const difference=Math.max(0,Math.floor((target-now)/1000));
- const hours=Math.floor(difference/3600);
- const mins=Math.floor((difference%3600)/60);
- const secs=difference%60;
-
- $("count").textContent=[hours,mins,secs]
+ const diff=Math.max(0,Math.floor((target-now)/1000));
+ const hh=Math.floor(diff/3600);
+ const mm=Math.floor((diff%3600)/60);
+ const ss=diff%60;
+ $("count").textContent=[hh,mm,ss]
   .map(v=>String(v).padStart(2,"0")).join(":");
 
  document.querySelectorAll(".prayer-item").forEach(
   el=>el.classList.remove("active")
  );
-
  const active=$("prayer-"+index);
  if(active)active.classList.add("active");
 }
@@ -340,10 +295,9 @@ const apps={
 function openApp(name){
  const app=apps[name];
  if(!app)return;
-
- const [packageName,url]=app;
+ const [pkg,url]=app;
  location.href="intent://"+url.replace(/^https?:\/\//,"")+
- "#Intent;scheme=https;package="+packageName+
+ "#Intent;scheme=https;package="+pkg+
  ";S.browser_fallback_url="+encodeURIComponent(url)+";end";
 }
 
@@ -353,9 +307,7 @@ document.querySelectorAll("[data-app]").forEach(button=>{
   if(app==="other"){
    $("extra").style.display="block";
    $("extra").querySelector("button").focus();
-   return;
-  }
-  openApp(app);
+  }else openApp(app);
  });
 });
 
@@ -366,13 +318,10 @@ $("close").addEventListener("click",()=>{
 
 document.addEventListener("keydown",event=>{
  if(!["ArrowRight","ArrowLeft","ArrowUp","ArrowDown"].includes(event.key))return;
-
  const visible=[...document.querySelectorAll(".app-hit,.extra-menu button")]
   .filter(el=>el.offsetParent!==null);
-
  if(!visible.length)return;
  event.preventDefault();
-
  let index=visible.indexOf(document.activeElement);
  index=index<0?0:(index+1)%visible.length;
  visible[index].focus();
